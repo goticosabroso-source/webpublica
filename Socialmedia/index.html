@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialFlow - Mini Red Social</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <!-- Auth Screen -->
+    <section id="auth-screen" class="auth-container">
+        <div class="auth-card card">
+            <h1 class="logo">Social<span>Flow</span></h1>
+            <div id="login-form">
+                <h2>Welcome Back</h2>
+                <p>Login to your account to continue</p>
+                <div class="form-group">
+                    <input type="email" id="login-email" placeholder="Email Address">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Password">
+                </div>
+                <button class="btn-primary w-100" id="btn-login">Sign In</button>
+                <p class="auth-toggle">Don't have an account? <a href="#" id="go-to-register">Register here</a></p>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <h2>Create Account</h2>
+                <p>Join the community today</p>
+                <div class="avatar-setup">
+                    <div id="avatar-drop-zone" class="drop-zone">
+                        <div class="drop-zone-prompt">
+                            <span>📸</span>
+                            <small>Drag avatar here or click to upload</small>
+                        </div>
+                        <input type="file" id="reg-avatar-input" class="hidden-input" accept="image/*">
+                        <img id="avatar-preview-img" class="hidden">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="reg-name" placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="reg-email" placeholder="Email Address">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="reg-password" placeholder="Password">
+                </div>
+                <button class="btn-primary w-100" id="btn-register">Sign Up</button>
+                <p class="auth-toggle">Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Content (Initially Hidden) -->
+    <div id="app-content" class="hidden">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Social<span>Flow</span></h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search people, posts...">
+                </div>
+                <div class="nav-actions">
+                    <button class="icon-btn" id="notif-btn">🔔</button>
+                    <div class="user-pill dropdown" id="user-menu-trigger">
+                        <img alt="User Profile" class="avatar-small" id="nav-avatar">
+                        <span id="nav-name">Me</span>
+                        <div class="dropdown-content">
+                            <a href="#" id="btn-edit-profile">Edit Profile</a>
+                            <a href="#" id="btn-logout">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-layout">
+            <aside class="sidebar-left">
+                <div class="profile-card card">
+                    <div class="profile-cover"></div>
+                    <div class="profile-info">
+                        <img alt="Profile" class="avatar-large" id="card-avatar">
+                        <h3 id="card-name">Alex Rivera</h3>
+                        <p class="handle" id="card-handle">@arivera</p>
+                        <p class="bio" id="card-bio" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;"></p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="count" id="follower-count">0</span>
+                                <span class="label">Followers</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="count" id="following-count">0</span>
+                                <span class="label">Following</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="side-nav card">
+                    <a href="#" class="nav-link active">🏠 Feed</a>
+                    <a href="#" class="nav-link">💬 Messages</a>
+                    <a href="#" class="nav-link">⚙️ Settings</a>
+                </nav>
+            </aside>
+
+            <section class="feed">
+                <div class="create-post card">
+                    <div class="post-input-container">
+                        <img alt="Me" class="avatar-small" id="post-creator-avatar">
+                        <input type="text" placeholder="What's happening?" id="post-input">
+                    </div>
+                    <div id="post-image-preview" class="hidden post-preview-container">
+                        <img id="post-preview-img" src="">
+                        <button id="btn-remove-post-img">✕</button>
+                    </div>
+                    <div class="post-actions-bar">
+                        <div class="post-attach">
+                            <label for="post-img-input" class="attach-btn" title="Add Image">
+                                🖼️ Add Photo
+                            </label>
+                            <input type="file" id="post-img-input" class="hidden-input" accept="image/*">
+                        </div>
+                        <button class="btn-primary" id="btn-publish">Post</button>
+                    </div>
+                </div>
+
+                <div id="posts-container"></div>
+            </section>
+
+            <aside class="sidebar-right">
+                <div class="suggestions card">
+                    <h3>Who to follow</h3>
+                    <div id="suggestions-container">
+                        <!-- Suggestions will be injected here -->
+                    </div>
+                </div>
+                
+                <div class="trending card">
+                    <h3>Trending Topics</h3>
+                    <div class="trend-item">#AntigravityAI</div>
+                    <div class="trend-item">#FutureOfTech</div>
+                    <div class="trend-item">#CreativeCoding</div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content card">
+            <h2>Edit Profile</h2>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="edit-name">
+            </div>
+            <div class="form-group">
+                <label>Bio</label>
+                <textarea id="edit-bio" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Change Avatar</label>
+                <div id="edit-avatar-drop-zone" class="drop-zone mini">
+                    <img id="edit-avatar-preview" src="" style="width:100%; height:100%; object-fit:cover;">
+                    <input type="file" id="edit-avatar-input" class="hidden-input" accept="image/*">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Frame Style (Color)</label>
+                <input type="color" id="edit-frame-color" style="height:40px; border-radius:10px; padding:2px;">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-outline" id="btn-cancel-edit">Cancel</button>
+                <button class="btn-primary" id="btn-save-edit">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
